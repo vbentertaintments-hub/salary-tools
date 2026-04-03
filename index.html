@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Salary Calculator India</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e9f7ef;
+      border-radius: 5px;
+    }
+    .suggestions {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Salary Calculator (India)</h1>
+
+  <input type="number" id="ctc" placeholder="Enter Annual CTC (₹)">
+  <input type="number" id="bonus" placeholder="Bonus (₹, optional)">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="result" id="result" style="display:none;"></div>
+
+  <div class="suggestions" id="suggestions" style="display:none;"></div>
+</div>
+
+<script>
+function calculate() {
+  let ctc = parseFloat(document.getElementById("ctc").value);
+  let bonus = parseFloat(document.getElementById("bonus").value) || 0;
+
+  if (!ctc || ctc <= 0) {
+    alert("Enter valid CTC");
+    return;
+  }
+
+  let basic = ctc * 0.4;
+  let hra = basic * 0.4;
+  let pf = basic * 0.12;
+  let taxable = ctc - pf;
+
+  let tax = 0;
+
+  if (taxable <= 250000) tax = 0;
+  else if (taxable <= 500000) tax = (taxable - 250000) * 0.05;
+  else if (taxable <= 1000000)
+    tax = 12500 + (taxable - 500000) * 0.2;
+  else
+    tax = 112500 + (taxable - 1000000) * 0.3;
+
+  let monthlyInHand = (ctc - tax - pf - bonus) / 12;
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").innerHTML = `
+    <b>Monthly In-Hand:</b> ₹${monthlyInHand.toFixed(0)} <br>
+    <b>Estimated Tax:</b> ₹${tax.toFixed(0)} <br>
+    <b>PF Deduction:</b> ₹${pf.toFixed(0)}
+  `;
+
+  document.getElementById("suggestions").style.display = "block";
+  document.getElementById("suggestions").innerHTML = `
+    💡 You are paying ₹${tax.toFixed(0)} in tax.<br>
+    👉 Try our Tax Calculator to reduce this.<br>
+    👉 Check Salary Hike Calculator for future growth.
+  `;
+}
+</script>
+
+</body>
+</html>
